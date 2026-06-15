@@ -1,6 +1,8 @@
 import {
+  BranchDTO,
   CommitDTO,
   IListOfUsers,
+  ReadmeDTO,
   RepositoryDTO,
   TListMapper,
   UserDTO,
@@ -57,3 +59,20 @@ export const commitsMapper = (collection: TListMapper): CommitDTO[] =>
     id: commit?.sha,
     message: commit?.commit?.message,
   })) as any
+
+export const branchesMapper = (collection: TListMapper): BranchDTO[] =>
+  collection.map(branch => ({
+    name: branch?.name,
+  })) as any
+
+export const readmeMapper = (data: any): ReadmeDTO => {
+  if (!data?.content) return readonly({ content: '' })
+
+  const base64 = data.content.replace(/\n/g, '')
+  const binary = atob(base64)
+  const decoded = decodeURIComponent(
+    escape(binary)
+  )
+
+  return readonly({ content: decoded })
+}

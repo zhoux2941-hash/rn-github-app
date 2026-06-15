@@ -5,8 +5,14 @@ import { selectors } from '../selectors'
 export const useCommits = (
   username: string,
   repo: string,
+  branch?: string,
   queryKey = 'commits'
 ) =>
-  useQuery([queryKey, username, repo], async () => getCommits(username, repo), {
-    select: selectors.commits,
-  })
+  useQuery(
+    [queryKey, username, repo, branch],
+    async () => getCommits(username, repo, undefined, branch),
+    {
+      select: selectors.commits,
+      enabled: !!username && !!repo && !!branch,
+    }
+  )

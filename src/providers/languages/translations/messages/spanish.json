@@ -13,6 +13,8 @@
   "repos": "Repositorios",
   "reposText": "Un repositorio contiene todos los archivos de su proyecto y el historial de revisión de cada archivo. Puede discutir y administrar el trabajo de su proyecto dentro del repositorio.",
   "reposCommits": "Últimos commits",
+  "reposNoCommits": "No hay commits en esta rama",
+  "reposNoReadme": "No se encontró README en esta rama",
   "emptyInternetTitle": "¡Sin conexión a Internet!",
   "emptyInternetText": "Tu conexión a Internet no funciona. ¡Por favor, corríjalo y luego podrá continuar usando la aplicación!"
 }

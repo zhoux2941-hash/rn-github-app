@@ -2,7 +2,9 @@ import { readonly } from 'src/helpers/readonly'
 import { API } from './api-connection'
 import { API_PER_PAGE } from '@env'
 import {
+  branchesMapper,
   commitsMapper,
+  readmeMapper,
   reposMapper,
   userMapper,
   usersMapper,
@@ -19,6 +21,10 @@ const DOMAIN = readonly({
   repos: '/repos',
   commits: (username: string, repo: string) =>
     `/repos/${username}/${repo}/commits`,
+  branches: (username: string, repo: string) =>
+    `/repos/${username}/${repo}/branches`,
+  readme: (username: string, repo: string) =>
+    `/repos/${username}/${repo}/readme`,
 })
 
 /**
@@ -68,15 +74,49 @@ export const getRepos = async (
 export const getCommits = async (
   username: string,
   repo: string,
-  per_page = DEFAULT_PER_PAGE
+  per_page = DEFAULT_PER_PAGE,
+  sha?: string
 ) => {
   const repos = (
     await API.get(DOMAIN.commits(username, repo), {
+      params: {
+        per_page,
+        sha,
+      },
+    })
+  ).data
+
+  return commitsMapper(repos)
+}
+
+export const getBranches = async (
+  username: string,
+  repo: string,
+  per_page = DEFAULT_PER_PAGE
+) => {
+  const branches = (
+    await API.get(DOMAIN.branches(username, repo), {
       params: {
         per_page,
       },
     })
   ).data
 
-  return commitsMapper(repos)
+  return branchesMapper(branches)
+}
+
+export const getReadme = async (
+  username: string,
+  repo: string,
+  ref?: string
+) => {
+  const readme = (
+    await API.get(DOMAIN.readme(username, repo), {
+      params: {
+        ref,
+      },
+    })
+  ).data
+
+  return readmeMapper(readme)
 }
