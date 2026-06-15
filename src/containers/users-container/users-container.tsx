@@ -7,11 +7,18 @@ import { useUsers } from 'src/api/hooks/queries/use-users'
 import { useLanguage } from 'src/providers/languages'
 import { Container } from './styles'
 
-export const UsersContainer = () => {
+export const UsersContainer: React.FC<{
+  ListHeader?: React.ReactElement
+}> = ({ ListHeader }) => {
   const { users, fetchNextPage, isSuccess } = useUsers()
   const { translate } = useLanguage()
 
-  const HelpMessage = () => <Text>{translate('discoverText')}</Text>
+  const Header = () => (
+    <>
+      {ListHeader}
+      <Text>{translate('discoverText')}</Text>
+    </>
+  )
 
   const renderItem = useMemo(
     () => ({ item }) => <UserCard data={item as IUserFromList} />,
@@ -25,7 +32,7 @@ export const UsersContainer = () => {
       keyExtractor={item => (item as IUserFromList).username}
       onEndReached={() => fetchNextPage()}
       showsVerticalScrollIndicator={false}
-      ListHeaderComponent={HelpMessage}
+      ListHeaderComponent={Header}
       bounces={false}
       removeClippedSubviews={true}
     />

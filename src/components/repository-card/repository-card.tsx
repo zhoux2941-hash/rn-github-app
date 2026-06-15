@@ -1,8 +1,7 @@
 import { RepositoryDTO } from '@api'
 import React, { memo } from 'react'
-import { useNavigation } from 'src/hooks/use-navigation'
 import { useLanguage } from 'src/providers/languages'
-import { SCREENS } from 'src/providers/navigation/constants'
+import { useVisit } from 'src/providers/recent-visits'
 import { BookSVG, StartSVG } from '../svg'
 import {
   Name,
@@ -19,14 +18,10 @@ export const RepositoryCard: React.FC<{
   username: string
 }> = memo(({ repo, username }) => {
   const { translate } = useLanguage()
-  const { navigate } = useNavigation()
+  const { openRepository } = useVisit()
 
   return (
-    <Repo
-      onPress={() =>
-        navigate(SCREENS.repository, { repo: { ...repo, username } })
-      }
-    >
+    <Repo onPress={() => openRepository(repo, username)}>
       <Flex>
         <BookSVG width="16px" height="20px" />
         <Name>{repo.name}</Name>

@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { RecentVisits } from 'src/containers/recent-visits'
 import { UsersContainer } from 'src/containers/users-container'
 import { useHeader } from 'src/hooks/use-header'
 import { useLanguage } from 'src/providers/languages'
@@ -16,5 +17,5 @@ export const DiscoverScreen = () => {
 
   useHeader(translate('discoverTitle'))
 
-  return <UsersContainer />
+  return <UsersContainer ListHeader={<RecentVisits />} />
 }
