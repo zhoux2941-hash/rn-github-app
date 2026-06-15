@@ -47,6 +47,7 @@ export const reposMapper = (collection: TListMapper) => {
     language: repo?.language ?? repo?.default_branch,
     stars: repo?.stargazers_count ?? 0,
     branch: repo?.default_branch,
+    updatedAt: repo?.pushed_at,
   })) as any
 
   return mapped

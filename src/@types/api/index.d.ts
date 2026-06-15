@@ -20,6 +20,7 @@ declare module '@api' {
     language: string
     stars: number
     branch: string
+    updatedAt: string
   }
 
   export interface UserDTO {

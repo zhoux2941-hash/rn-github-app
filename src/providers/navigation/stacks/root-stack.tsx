@@ -2,6 +2,7 @@ import React from 'react'
 import { createStackNavigator } from '@react-navigation/stack'
 import { DEFAULT_SCREENS_OPTIONS, SCREENS } from '../constants'
 import { AppNavigator } from './app-stack'
+import { RepoFilterProvider } from 'src/providers/repo-filter'
 
 // Screens
 import { FiltersScreen } from 'src/screens/filters'
@@ -22,15 +23,17 @@ const ModalScreens = () => (
 )
 
 export const RootNavigator = () => (
-  <Navigator
-    mode="modal"
-    initialRouteName={SCREENS.appStack}
-    screenOptions={{
-      ...DEFAULT_SCREENS_OPTIONS,
-      headerShown: false,
-    }}
-  >
-    <Screen name={SCREENS.appStack} component={AppNavigator} />
-    {ModalScreens()}
-  </Navigator>
+  <RepoFilterProvider>
+    <Navigator
+      mode="modal"
+      initialRouteName={SCREENS.appStack}
+      screenOptions={{
+        ...DEFAULT_SCREENS_OPTIONS,
+        headerShown: false,
+      }}
+    >
+      <Screen name={SCREENS.appStack} component={AppNavigator} />
+      {ModalScreens()}
+    </Navigator>
+  </RepoFilterProvider>
 )

@@ -5,11 +5,13 @@ import { Spinner } from 'src/components/spinner'
 import { Content } from 'src/components/typographies/typographies'
 import { useRepos } from 'src/api/hooks/queries/use-repos'
 import { useLanguage } from 'src/providers/languages'
+import { useRepoFilter } from 'src/providers/repo-filter'
 import { Container, ReposContainer } from './styles'
 
 export const Repositories: React.FC<{ user: UserDTO }> = ({ user }) => {
   const { translate } = useLanguage()
-  const { data: repos, isSuccess } = useRepos(user.username)
+  const { currentFilter } = useRepoFilter()
+  const { data: repos, isSuccess } = useRepos(user.username, currentFilter)
 
   const Repos = () => (
     <>

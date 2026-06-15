@@ -52,7 +52,7 @@ export const getUser = async (username: string) => {
 
 export const getRepos = async (
   username: string,
-  per_page = DEFAULT_PER_PAGE
+  per_page = 100
 ) => {
   const repos = (
     await API.get(`${DOMAIN.users}/${username}/repos`, {
