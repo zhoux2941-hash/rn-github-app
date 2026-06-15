@@ -33,4 +33,16 @@ declare module '@api' {
   }
 
   export type TListMapper = { [key: string]: any }[]
+
+  export interface StarredRepoRaw {
+    starred_at: string
+    repo: {
+      id: number
+      name: string
+      description: string
+      language: string | null
+      stargazers_count: number | null
+      default_branch: string
+    }
+  }
 }

@@ -1,9 +1,11 @@
 import { readonly } from 'src/helpers/readonly'
+import { StarredRepoRaw } from '@api'
 import { API } from './api-connection'
 import { API_PER_PAGE } from '@env'
 import {
   commitsMapper,
   reposMapper,
+  starredReposMapper,
   userMapper,
   usersMapper,
 } from './api-mappers'
@@ -63,6 +65,21 @@ export const getRepos = async (
   ).data
 
   return reposMapper(repos)
+}
+
+export const getStarredRepos = async (
+  username: string,
+  per_page = DEFAULT_PER_PAGE
+) => {
+  const data = (
+    await API.get(`${DOMAIN.users}/${username}/starred`, {
+      params: {
+        per_page,
+      },
+    })
+  ).data as StarredRepoRaw[]
+
+  return starredReposMapper(data)
 }
 
 export const getCommits = async (

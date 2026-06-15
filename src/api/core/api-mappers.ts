@@ -2,6 +2,7 @@ import {
   CommitDTO,
   IListOfUsers,
   RepositoryDTO,
+  StarredRepoRaw,
   TListMapper,
   UserDTO,
 } from '@api'
@@ -51,6 +52,24 @@ export const reposMapper = (collection: TListMapper) => {
 
   return mapped
 }
+
+/**
+ * Starred Repos Mapper
+ * @param {StarredRepoRaw[]} collection Raw GitHub starred response
+ * where each item wraps the repo inside a `repo` property.
+ * @returns {RepositoryDTO[]} List of repos formatted the same as owned repos.
+ */
+export const starredReposMapper = (
+  collection: StarredRepoRaw[]
+): RepositoryDTO[] =>
+  collection.map(item => ({
+    id: item.repo.id,
+    name: item.repo.name,
+    description: item.repo.description,
+    language: item.repo.language ?? item.repo.default_branch,
+    stars: item.repo.stargazers_count ?? 0,
+    branch: item.repo.default_branch,
+  }))
 
 export const commitsMapper = (collection: TListMapper): CommitDTO[] =>
   collection.map(commit => ({

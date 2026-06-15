@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yarn install:*)",
+      "Bash(yarn cache:*)",
+      "Bash(npx typescript@4.0 --noEmit)",
+      "Bash(npx -p typescript@4.0 tsc --noEmit --pretty)"
+    ]
+  }
+}
