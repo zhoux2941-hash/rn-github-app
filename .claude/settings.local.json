@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(for f:*)",
+      "Bash(do echo:*)",
+      "Read(//d/L1/my-worktrees/repo-55/opus-bench-repo-55-opus-20260615-092720/**)",
+      "Bash(done)",
+      "Bash(npx tsc:*)",
+      "Bash(echo \"EXIT: $PIPESTATUS[0]\")",
+      "Bash(node -e \"for \\(const f of [''src/providers/languages/translations/messages/english.json'',''src/providers/languages/translations/messages/spanish.json'']\\) { const j = require\\(''./''+f\\); console.log\\(f, ''OK keys='', Object.keys\\(j\\).length\\); }\")",
+      "Bash(yarn install:*)",
+      "Bash(yarn cache:*)",
+      "Bash(node_modules/.bin/eslint src/screens/filters/filters.tsx src/screens/filters/styles.ts src/api/core/repo-filters.ts src/providers/repo-filters/repo-filters.tsx src/api/hooks/queries/use-repos.ts src/api/hooks/selectors.ts src/api/core/api-service.ts src/containers/repositories/repositories.tsx src/components/filter-button/filter-button.tsx src/hooks/use-header.tsx src/screens/user/user.tsx src/app.tsx --ext .tsx,.ts)",
+      "Bash(echo \"ESLINT EXIT: $PIPESTATUS[0]\")",
+      "Bash(yarn format:*)",
+      "Bash(yarn lint:*)",
+      "Bash(echo \"=== LINT EXIT: $?===\")"
+    ]
+  }
+}

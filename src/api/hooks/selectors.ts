@@ -1,11 +1,12 @@
-import { CommitDTO, IListOfUsers, RepositoryDTO, UserDTO } from '@api'
+import { CommitDTO, IListOfUsers, UserDTO } from '@api'
+import { applyRepoFilters, RepoFilters } from 'src/api/core/repo-filters'
 import { readonly } from 'src/helpers/readonly'
 
 const user = (user: UserDTO) => user
 
 const users = (users: IListOfUsers) => users
 
-const repos = (repos: RepositoryDTO[]) => repos
+const repos = (filters: RepoFilters) => applyRepoFilters(filters)
 
 const commits = (commits: CommitDTO[]) => commits
 

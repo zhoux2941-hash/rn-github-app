@@ -2,7 +2,6 @@ import { StackNavigationOptions as Options } from '@react-navigation/stack'
 import React, { useLayoutEffect } from 'react'
 import { readonly } from 'src/helpers/readonly'
 import { useNavigation as useRNavigation } from '@react-navigation/core'
-import { FilterButton } from 'src/components/filter-button'
 import { Heading } from 'src/components/typographies'
 
 export const headerOptions = (title: string) =>
@@ -14,7 +13,6 @@ export const headerOptions = (title: string) =>
       paddingRight: 12,
     },
     title: '',
-    headerRight: () => <FilterButton />,
     headerLeft: () => <Heading>{title}</Heading>,
   } as Options)
 

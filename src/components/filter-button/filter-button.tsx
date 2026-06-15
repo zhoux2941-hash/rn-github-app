@@ -4,11 +4,11 @@ import { SCREENS } from 'src/providers/navigation/constants'
 import { FilterSVG } from '../svg'
 import { StyledFilter } from './styles'
 
-export const FilterButton = memo(() => {
+export const FilterButton = memo(({ username }: { username: string }) => {
   const { navigate } = useNavigation()
 
   return (
-    <StyledFilter onPress={() => navigate(SCREENS.filters)}>
+    <StyledFilter onPress={() => navigate(SCREENS.filters, { username })}>
       <FilterSVG />
     </StyledFilter>
   )

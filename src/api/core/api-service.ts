@@ -2,6 +2,11 @@ import { readonly } from 'src/helpers/readonly'
 import { API } from './api-connection'
 import { API_PER_PAGE } from '@env'
 import {
+  DEFAULT_REPO_FILTERS,
+  RepoFilters,
+  toReposParams,
+} from './repo-filters'
+import {
   commitsMapper,
   reposMapper,
   userMapper,
@@ -52,13 +57,11 @@ export const getUser = async (username: string) => {
 
 export const getRepos = async (
   username: string,
-  per_page = DEFAULT_PER_PAGE
+  filters: RepoFilters = DEFAULT_REPO_FILTERS
 ) => {
   const repos = (
     await API.get(`${DOMAIN.users}/${username}/repos`, {
-      params: {
-        per_page,
-      },
+      params: toReposParams(filters),
     })
   ).data
 

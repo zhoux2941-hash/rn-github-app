@@ -5,8 +5,9 @@ import { ProfileHeader } from 'src/components/profile-header'
 import { ScreenContainer } from 'src/components/screen-container'
 import { Spinner } from 'src/components/spinner'
 import { Repositories } from 'src/containers/repositories'
+import { FilterButton } from 'src/components/filter-button'
 import { useUser } from 'src/api/hooks/queries/use-user'
-import { useHeader } from 'src/hooks/use-header'
+import { headerOptions, useHeader } from 'src/hooks/use-header'
 import { useNavigation } from 'src/hooks/use-navigation'
 
 export const UserScreen = () => {
@@ -19,7 +20,10 @@ export const UserScreen = () => {
     if (!username) goBack()
   }, [])
 
-  useHeader({ title: username })
+  useHeader({
+    ...headerOptions(username),
+    headerRight: () => <FilterButton username={username} />,
+  })
 
   const { data: user, isSuccess } = useUser(username)
 
