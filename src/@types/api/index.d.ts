@@ -13,6 +13,12 @@ declare module '@api' {
     message: string
   }
 
+  export interface BranchDTO {
+    name: string
+  }
+
+  export type ReadmeDTO = string | null
+
   export interface RepositoryDTO {
     id: number
     name: string

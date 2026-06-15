@@ -1,4 +1,11 @@
-import { CommitDTO, IListOfUsers, RepositoryDTO, UserDTO } from '@api'
+import {
+  BranchDTO,
+  CommitDTO,
+  IListOfUsers,
+  ReadmeDTO,
+  RepositoryDTO,
+  UserDTO,
+} from '@api'
 import { readonly } from 'src/helpers/readonly'
 
 const user = (user: UserDTO) => user
@@ -8,6 +15,10 @@ const users = (users: IListOfUsers) => users
 const repos = (repos: RepositoryDTO[]) => repos
 
 const commits = (commits: CommitDTO[]) => commits
+
+const branches = (branches: BranchDTO[]) => branches
+
+const readme = (readme: ReadmeDTO) => readme
 
 /**
  * Query Data Selectors
@@ -28,4 +39,6 @@ export const selectors = readonly({
   users,
   repos,
   commits,
+  branches,
+  readme,
 })

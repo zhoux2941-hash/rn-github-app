@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(echo \"EXIT:$PIPESTATUS[0]\")",
+      "Bash(node node_modules/typescript/lib/tsc.js --version)",
+      "Bash(yarn install:*)",
+      "Bash(curl -sI --max-time 12 https://registry.yarnpkg.com/core-js)",
+      "Bash(echo \"CURL_EXIT:$PIPESTATUS[0]\")",
+      "Bash(yarn cache:*)",
+      "Bash(echo \"CLEAN_EXIT:$PIPESTATUS[0]\")",
+      "Bash(echo \"TSC_EXIT:$PIPESTATUS[0]\")",
+      "Bash(else echo:*)",
+      "Bash(fi)",
+      "Bash(node node_modules/typescript/lib/tsc.js --noEmit -p tsconfig.json)",
+      "Bash(yarn lint:*)",
+      "Bash(echo \"LINT_EXIT:$PIPESTATUS[0]\")"
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 import {
+  BranchDTO,
   CommitDTO,
   IListOfUsers,
   RepositoryDTO,
@@ -56,4 +57,9 @@ export const commitsMapper = (collection: TListMapper): CommitDTO[] =>
   collection.map(commit => ({
     id: commit?.sha,
     message: commit?.commit?.message,
+  })) as any
+
+export const branchesMapper = (collection: TListMapper): BranchDTO[] =>
+  collection.map(branch => ({
+    name: branch?.name,
   })) as any
