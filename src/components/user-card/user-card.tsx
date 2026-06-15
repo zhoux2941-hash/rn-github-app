@@ -1,6 +1,7 @@
 import React, { memo } from 'react'
 import { useNavigation } from 'src/hooks/use-navigation'
 import { useLanguage } from 'src/providers/languages'
+import { useRecentVisits } from 'src/providers/recent-visits'
 import { SCREENS } from 'src/providers/navigation/constants'
 import { Container, Name, Picture, Text, Content } from './styles'
 
@@ -16,10 +17,14 @@ export const UserCard: React.FC<IUserCardProps> = memo(
   ({ data: { picture, username, url } }) => {
     const { navigate } = useNavigation()
     const { translate } = useLanguage()
+    const { recordUserVisit } = useRecentVisits()
 
     return (
       <Container
-        onPress={() => navigate(SCREENS.user, { picture, username, url })}
+        onPress={() => {
+          recordUserVisit({ picture, username, url })
+          navigate(SCREENS.user, { picture, username, url })
+        }}
       >
         <Picture source={{ uri: picture }} />
         <Content>

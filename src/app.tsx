@@ -8,6 +8,7 @@ import { DeviceProvider } from './providers/device'
 import { LocalizationProvider } from './providers/languages'
 import { Navigation } from './providers/navigation'
 import { QueryProvider } from './providers/react-query'
+import { RecentVisitsProvider } from './providers/recent-visits'
 
 const App = () => (
   <LocalizationProvider>
@@ -15,7 +16,9 @@ const App = () => (
       <StatusBar style="dark" />
       <StyledProvider>
         <QueryProvider>
-          <Navigation />
+          <RecentVisitsProvider>
+            <Navigation />
+          </RecentVisitsProvider>
         </QueryProvider>
       </StyledProvider>
     </DeviceProvider>

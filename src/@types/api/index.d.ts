@@ -33,4 +33,17 @@ declare module '@api' {
   }
 
   export type TListMapper = { [key: string]: any }[]
+
+  export type RecentVisitType = 'user' | 'repository'
+
+  export interface RecentVisit {
+    id: string
+    type: RecentVisitType
+    timestamp: number
+    title: string
+    subtitle: string
+    imageUri?: string
+    screen: string
+    params: Record<string, any>
+  }
 }

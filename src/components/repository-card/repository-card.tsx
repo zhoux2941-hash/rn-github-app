@@ -2,6 +2,7 @@ import { RepositoryDTO } from '@api'
 import React, { memo } from 'react'
 import { useNavigation } from 'src/hooks/use-navigation'
 import { useLanguage } from 'src/providers/languages'
+import { useRecentVisits } from 'src/providers/recent-visits'
 import { SCREENS } from 'src/providers/navigation/constants'
 import { BookSVG, StartSVG } from '../svg'
 import {
@@ -20,12 +21,14 @@ export const RepositoryCard: React.FC<{
 }> = memo(({ repo, username }) => {
   const { translate } = useLanguage()
   const { navigate } = useNavigation()
+  const { recordRepoVisit } = useRecentVisits()
 
   return (
     <Repo
-      onPress={() =>
+      onPress={() => {
+        recordRepoVisit({ repo, username })
         navigate(SCREENS.repository, { repo: { ...repo, username } })
-      }
+      }}
     >
       <Flex>
         <BookSVG width="16px" height="20px" />
