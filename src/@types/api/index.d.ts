@@ -22,12 +22,15 @@ declare module '@api' {
     branch: string
   }
 
+  export type UserListType = 'followers' | 'following'
+
   export interface UserDTO {
     id: number
     username: string
     picture: string
     bio: string
     name: string
+    followers: number
     following: number
     repos: number
   }

@@ -65,6 +65,36 @@ export const getRepos = async (
   return reposMapper(repos)
 }
 
+export const getFollowers = async (
+  username: string,
+  per_page = DEFAULT_PER_PAGE
+) => {
+  const collection = (
+    await API.get(`${DOMAIN.users}/${username}/followers`, {
+      params: {
+        per_page,
+      },
+    })
+  ).data
+
+  return usersMapper(collection)
+}
+
+export const getFollowing = async (
+  username: string,
+  per_page = DEFAULT_PER_PAGE
+) => {
+  const collection = (
+    await API.get(`${DOMAIN.users}/${username}/following`, {
+      params: {
+        per_page,
+      },
+    })
+  ).data
+
+  return usersMapper(collection)
+}
+
 export const getCommits = async (
   username: string,
   repo: string,
