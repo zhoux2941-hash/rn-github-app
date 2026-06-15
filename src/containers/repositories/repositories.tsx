@@ -1,28 +1,33 @@
 import { UserDTO } from '@api'
-import React from 'react'
-import { RepositoryCard } from 'src/components/repository-card'
-import { Spinner } from 'src/components/spinner'
+import React, { useState } from 'react'
 import { Content } from 'src/components/typographies/typographies'
-import { useRepos } from 'src/api/hooks/queries/use-repos'
 import { useLanguage } from 'src/providers/languages'
-import { Container, ReposContainer } from './styles'
+import { Container } from './styles'
+import { RepoTabs, RepoTab } from './repo-tabs'
+import { OwnRepositories } from './own-repositories'
+import { StarredRepositories } from './starred-repositories'
 
+/**
+ * Repositories
+ * @description Owns the active tab and renders only the selected panel. Mounting
+ * a single panel at a time means each list draws from its own query cache and
+ * loading state, so switching tabs can never flash the previous list's data.
+ *
+ * @author Efraa
+ */
 export const Repositories: React.FC<{ user: UserDTO }> = ({ user }) => {
   const { translate } = useLanguage()
-  const { data: repos, isSuccess } = useRepos(user.username)
-
-  const Repos = () => (
-    <>
-      {repos?.map(repo => (
-        <RepositoryCard repo={repo} username={user.username} key={repo.name} />
-      ))}
-    </>
-  )
+  const [active, setActive] = useState<RepoTab>('own')
 
   return (
     <Container>
       <Content title={translate('repos')} text={translate('reposText')} />
-      <ReposContainer>{isSuccess ? <Repos /> : <Spinner />}</ReposContainer>
+      <RepoTabs active={active} onChange={setActive} />
+      {active === 'own' ? (
+        <OwnRepositories user={user} />
+      ) : (
+        <StarredRepositories user={user} />
+      )}
     </Container>
   )
 }

@@ -1,4 +1,10 @@
-import { CommitDTO, IListOfUsers, RepositoryDTO, UserDTO } from '@api'
+import {
+  CommitDTO,
+  IListOfUsers,
+  RepositoryDTO,
+  StarredRepositoryDTO,
+  UserDTO,
+} from '@api'
 import { readonly } from 'src/helpers/readonly'
 
 const user = (user: UserDTO) => user
@@ -6,6 +12,8 @@ const user = (user: UserDTO) => user
 const users = (users: IListOfUsers) => users
 
 const repos = (repos: RepositoryDTO[]) => repos
+
+const starred = (starred: StarredRepositoryDTO[]) => starred
 
 const commits = (commits: CommitDTO[]) => commits
 
@@ -27,5 +35,6 @@ export const selectors = readonly({
   user,
   users,
   repos,
+  starred,
   commits,
 })

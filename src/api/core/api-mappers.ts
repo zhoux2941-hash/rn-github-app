@@ -2,6 +2,7 @@ import {
   CommitDTO,
   IListOfUsers,
   RepositoryDTO,
+  StarredRepositoryDTO,
   TListMapper,
   UserDTO,
 } from '@api'
@@ -51,6 +52,27 @@ export const reposMapper = (collection: TListMapper) => {
 
   return mapped
 }
+
+/**
+ * Starred Repositories Mapper
+ * @param {TListMapper} collection API response with the repos a user starred.
+ * @returns {StarredRepositoryDTO[]} List of objects formatted, each carrying
+ * the `owner` login so the repository's commits can be resolved later.
+ *
+ * @author Efraa
+ */
+export const starredMapper = (
+  collection: TListMapper
+): StarredRepositoryDTO[] =>
+  collection.map(repo => ({
+    id: repo?.id,
+    name: repo?.name,
+    description: repo?.description,
+    language: repo?.language ?? repo?.default_branch,
+    stars: repo?.stargazers_count ?? 0,
+    branch: repo?.default_branch,
+    owner: repo?.owner?.login,
+  }))
 
 export const commitsMapper = (collection: TListMapper): CommitDTO[] =>
   collection.map(commit => ({

@@ -4,6 +4,7 @@ import { API_PER_PAGE } from '@env'
 import {
   commitsMapper,
   reposMapper,
+  starredMapper,
   userMapper,
   usersMapper,
 } from './api-mappers'
@@ -63,6 +64,30 @@ export const getRepos = async (
   ).data
 
   return reposMapper(repos)
+}
+
+/**
+ * Get the repositories a user has starred.
+ * @param {string} username Owner of the starred list.
+ * @param {number} perPage Default {API_PER_PAGE}
+ *
+ * @returns {Promise<StarredRepositoryDTO[]>} List formatted by a custom mapper.
+ *
+ * @author Efraa
+ */
+export const getStarred = async (
+  username: string,
+  per_page = DEFAULT_PER_PAGE
+) => {
+  const starred = (
+    await API.get(`${DOMAIN.users}/${username}/starred`, {
+      params: {
+        per_page,
+      },
+    })
+  ).data
+
+  return starredMapper(starred)
 }
 
 export const getCommits = async (
