@@ -16,7 +16,8 @@
     "husky": "husky",
     "commitlint": "commitlint",
     "lint": "eslint . --ext .tsx,.ts --fix",
-    "format": "prettier --write src/"
+    "format": "prettier --write src/",
+    "verify": "tsc --noEmit && eslint . --ext .tsx,.ts && npx --yes ts-node@9 --transpile-only scripts/verify-language-contract.ts"
   },
   "dependencies": {
     "@react-native-community/netinfo": "5.9.7",

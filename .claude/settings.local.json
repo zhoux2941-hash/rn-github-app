@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(echo \"exit: $PIPESTATUS[0]\")",
+      "Bash(yarn install:*)",
+      "Bash(echo \"install exit: $PIPESTATUS[0]\")",
+      "Bash(yarn cache:*)",
+      "Bash(npm install:*)",
+      "Bash(echo \"npm exit: $PIPESTATUS[0]\")",
+      "Bash(echo \"tsc exit: $PIPESTATUS[0]\")",
+      "Bash(NODE_PATH=. npx --yes ts-node@9 --transpile-only scripts/verify-language-contract.ts)",
+      "Bash(echo \"verify exit: $PIPESTATUS[0]\")",
+      "Bash(npx eslint:*)",
+      "Bash(echo \"eslint\\(check\\) exit: $PIPESTATUS[0]\")",
+      "Bash(npx prettier:*)",
+      "Bash(git restore:*)",
+      "Bash(echo \"TSC_EXIT=$?\")",
+      "Bash(npx --yes ts-node@9 --transpile-only scripts/verify-language-contract.ts)",
+      "Bash(echo \"SCRIPT_EXIT=$?\")",
+      "Bash(grep -oE \"[a-z-]+/[a-z-]+$|linebreak-style|prettier\")",
+      "Bash(echo \"ESLINT_EXIT=$?\")",
+      "Bash(grep -oE \"linebreak-style|prettier/prettier|[a-z@-]+/[a-z-]+$\")"
+    ]
+  }
+}

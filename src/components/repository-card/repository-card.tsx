@@ -3,6 +3,7 @@ import React, { memo } from 'react'
 import { useNavigation } from 'src/hooks/use-navigation'
 import { useLanguage } from 'src/providers/languages'
 import { SCREENS } from 'src/providers/navigation/constants'
+import { languageLabel } from 'src/helpers/repo-language'
 import { BookSVG, StartSVG } from '../svg'
 import {
   Name,
@@ -34,7 +35,9 @@ export const RepositoryCard: React.FC<{
       <Description>{repo.description ?? translate('reposText')}</Description>
       <Flex style={{ justifyContent: 'space-between' }}>
         <Badge>
-          <BadgeText>{repo.language}</BadgeText>
+          <BadgeText>
+            {languageLabel(repo.language, translate('reposNoLanguage'))}
+          </BadgeText>
         </Badge>
         <Flex>
           <StartSVG width="16px" />
