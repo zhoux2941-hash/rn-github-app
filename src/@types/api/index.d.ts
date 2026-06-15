@@ -17,7 +17,7 @@ declare module '@api' {
     id: number
     name: string
     description: string
-    language: string
+    language: string | null
     stars: number
     branch: string
   }
