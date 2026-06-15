@@ -1,11 +1,8 @@
-import { IUserFromList } from '@api'
-import React, { useMemo } from 'react'
-import { Spinner } from 'src/components/spinner'
+import React from 'react'
 import { Text } from 'src/components/typographies'
-import { UserCard } from 'src/components/user-card'
+import { UsersList } from 'src/components/users-list'
 import { useUsers } from 'src/api/hooks/queries/use-users'
 import { useLanguage } from 'src/providers/languages'
-import { Container } from './styles'
 
 export const UsersContainer = () => {
   const { users, fetchNextPage, isSuccess } = useUsers()
@@ -13,23 +10,12 @@ export const UsersContainer = () => {
 
   const HelpMessage = () => <Text>{translate('discoverText')}</Text>
 
-  const renderItem = useMemo(
-    () => ({ item }) => <UserCard data={item as IUserFromList} />,
-    [users]
-  )
-
-  return isSuccess ? (
-    <Container
-      data={users}
-      renderItem={renderItem}
-      keyExtractor={item => (item as IUserFromList).username}
+  return (
+    <UsersList
+      users={users}
+      isSuccess={isSuccess}
       onEndReached={() => fetchNextPage()}
-      showsVerticalScrollIndicator={false}
       ListHeaderComponent={HelpMessage}
-      bounces={false}
-      removeClippedSubviews={true}
     />
-  ) : (
-    <Spinner />
   )
 }

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find src/providers/languages -name *.json)",
+      "Bash(echo \"EXIT=$PIPESTATUS[0]\")",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''src/providers/languages/translations/messages/english.json'',''utf8''\\)\\); console.log\\(''english.json OK''\\)\")",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''src/providers/languages/translations/messages/spanish.json'',''utf8''\\)\\); console.log\\(''spanish.json OK''\\)\")",
+      "Bash(node -e \"const e=Object.keys\\(JSON.parse\\(require\\(''fs''\\).readFileSync\\(''src/providers/languages/translations/messages/english.json'',''utf8''\\)\\)\\).sort\\(\\); const s=Object.keys\\(JSON.parse\\(require\\(''fs''\\).readFileSync\\(''src/providers/languages/translations/messages/spanish.json'',''utf8''\\)\\)\\).sort\\(\\); console.log\\(''en/es keys match:'', JSON.stringify\\(e\\)===JSON.stringify\\(s\\)\\); const need=[''followers'',''following'',''followersEmpty'',''followingEmpty'',''repos'']; console.log\\(''required keys present \\(en\\):'', need.every\\(k=>e.includes\\(k\\)\\)\\);\")",
+      "Bash(yarn --version)",
+      "Bash(npm --version)",
+      "Bash(yarn install:*)",
+      "Bash(./node_modules/.bin/tsc --noEmit)",
+      "Bash(echo \"TSC_EXIT=$PIPESTATUS[0]\")",
+      "Bash(curl -sI --max-time 15 https://registry.yarnpkg.com/)",
+      "Bash(echo \"rc=$?\")",
+      "Bash(curl -sI --max-time 20 https://github.com/expo/react-native/archive/sdk-40.0.1.tar.gz)",
+      "Bash(./node_modules/.bin/eslint . --ext .tsx,.ts)",
+      "Bash(echo \"ESLINT_EXIT=$?\")",
+      "Bash(./node_modules/.bin/eslint src/providers/navigation/navigation.tsx --ext .tsx,.ts)",
+      "Bash(F=\"C:/Users/123/.claude/projects/D--L1-my-worktrees-repo-60-opus-bench-repo-60-opus-20260615-093311/d36f460b-6826-4561-9466-c7d73941ec49/tool-results/beduec79r.txt\")",
+      "Read(//d/L1/my-worktrees/repo-60/opus-bench-repo-60-opus-20260615-093311/**)",
+      "Bash(grep -v 'Delete `')"
+    ]
+  }
+}

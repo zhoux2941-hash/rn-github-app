@@ -1,11 +1,14 @@
-import { UserDTO } from '@api'
+import { TConnectionType, UserDTO } from '@api'
 import React from 'react'
+import { useNavigation } from 'src/hooks/use-navigation'
 import { useLanguage } from 'src/providers/languages'
+import { SCREENS } from 'src/providers/navigation/constants'
 import {
   Content,
   Counters,
   Picture,
   Counter,
+  CounterButton,
   CounterLabel,
   CounterNumber,
   ProfileInfo,
@@ -16,19 +19,27 @@ import {
 } from './styles'
 
 export const ProfileHeader: React.FC<{ user: UserDTO }> = ({
-  user: { picture, following, repos, name, bio, username },
+  user: { picture, followers, following, repos, name, bio, username },
 }) => {
   const { translate } = useLanguage()
+  const { navigate } = useNavigation()
+
+  const goToConnections = (type: TConnectionType) =>
+    navigate(SCREENS.connections, { username, type })
 
   return (
     <Content>
       <ProfileContent>
         <Picture source={{ uri: picture }} />
         <Counters>
-          <Counter>
+          <CounterButton onPress={() => goToConnections('followers')}>
+            <CounterNumber>{followers}</CounterNumber>
+            <CounterLabel>{translate('followers')}</CounterLabel>
+          </CounterButton>
+          <CounterButton onPress={() => goToConnections('following')}>
             <CounterNumber>{following}</CounterNumber>
             <CounterLabel>{translate('following')}</CounterLabel>
-          </Counter>
+          </CounterButton>
           <Counter>
             <CounterNumber>{repos}</CounterNumber>
             <CounterLabel>{translate('repos')}</CounterLabel>

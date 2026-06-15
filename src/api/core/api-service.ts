@@ -1,4 +1,5 @@
 import { readonly } from 'src/helpers/readonly'
+import { TConnectionType } from '@api'
 import { API } from './api-connection'
 import { API_PER_PAGE } from '@env'
 import {
@@ -19,6 +20,8 @@ const DOMAIN = readonly({
   repos: '/repos',
   commits: (username: string, repo: string) =>
     `/repos/${username}/${repo}/commits`,
+  connections: (username: string, type: TConnectionType) =>
+    `/users/${username}/${type}`,
 })
 
 /**
@@ -79,4 +82,33 @@ export const getCommits = async (
   ).data
 
   return commitsMapper(repos)
+}
+
+/**
+ * Get user connections
+ * @param {string} username Owner of the followers/following list.
+ * @param {TConnectionType} type Either "followers" or "following".
+ * @param {number} perPage Default {API_PER_PAGE}
+ * @param {number} page Page number, this endpoint paginates by page (not by id).
+ *
+ * @returns {Promise<Array>} List of users formatted by the shared users mapper.
+ *
+ * @author Efraa
+ */
+export const getUserConnections = async (
+  username: string,
+  type: TConnectionType,
+  per_page = DEFAULT_PER_PAGE,
+  page = 1
+) => {
+  const collection = (
+    await API.get(DOMAIN.connections(username, type), {
+      params: {
+        per_page,
+        page,
+      },
+    })
+  ).data
+
+  return usersMapper(collection)
 }

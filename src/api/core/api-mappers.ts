@@ -30,6 +30,7 @@ export const userMapper = (user: any): UserDTO => {
     id: user?.id,
     username: user?.login,
     picture: user?.avatar_url,
+    followers: user?.followers,
     following: user?.following,
     repos: user?.public_repos,
     bio: user?.bio ?? user?.company ?? user?.location,

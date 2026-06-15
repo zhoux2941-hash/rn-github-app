@@ -28,9 +28,12 @@ declare module '@api' {
     picture: string
     bio: string
     name: string
+    followers: number
     following: number
     repos: number
   }
+
+  export type TConnectionType = 'followers' | 'following'
 
   export type TListMapper = { [key: string]: any }[]
 }

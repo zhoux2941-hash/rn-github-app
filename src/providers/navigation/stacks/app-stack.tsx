@@ -5,6 +5,7 @@ import { DEFAULT_SCREENS_OPTIONS, SCREENS } from '../constants'
 // Screens
 import { DiscoverScreen } from 'src/screens/discover'
 import { UserScreen } from 'src/screens/user'
+import { ConnectionsScreen } from 'src/screens/connections'
 
 const { Navigator, Screen } = createStackNavigator()
 
@@ -20,5 +21,6 @@ export const AppNavigator = () => (
   >
     <Screen name={SCREENS.discover} component={DiscoverScreen}></Screen>
     <Screen name={SCREENS.user} component={UserScreen}></Screen>
+    <Screen name={SCREENS.connections} component={ConnectionsScreen}></Screen>
   </Navigator>
 )

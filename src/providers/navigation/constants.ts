@@ -7,6 +7,7 @@ export enum SCREENS {
   discover = 'app.discover',
   filters = 'app.modal.filters',
   user = 'app.user',
+  connections = 'app.connections',
   repository = 'app.modal.repository',
   noInternet = 'app.internet.connection',
 }

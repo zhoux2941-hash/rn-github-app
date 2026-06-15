@@ -35,6 +35,12 @@ export const Counter = styled.View`
     margin-right: ${gaps.big};
   `}
 `
+
+export const CounterButton = styled.TouchableOpacity`
+  ${({ theme: { gaps } }) => css`
+    margin-right: ${gaps.big};
+  `}
+`
 export const CounterNumber = styled.Text`
   ${({ theme: { fonts, colors } }) => css`
     font-family: ${fonts.family.bold};
